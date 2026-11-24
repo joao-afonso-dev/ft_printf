@@ -1,116 +1,102 @@
 *This project has been created as part of the 42 curriculum by joaooli2.*
 
-# Libft
+# ft_printf (placeholder readme)
+
+> Because ft_putnbr() and ft_putstr() aren't enough
 
 ## Description
 
-**Libft** is the first project of the 42 curriculum (42 Porto). The goal is to recode a set of standard C library functions, plus additional utility and linked-list functions, and compile them into a static library (`libft.a`) that can be reused in all future 42 projects.
+**ft_printf** is a re-implementation of the C standard library function `printf()`, built as a static library (`libftprintf.a`).
 
-The project teaches the fundamentals of C: pointers, dynamic memory allocation, string and memory manipulation, file descriptors, linked lists, Makefiles and static libraries. Each function must follow the 42 Norm and behave like its original libc counterpart (where one exists), including edge cases.
+**Goal:** learn how to write a **variadic function** in C (`<stdarg.h>`) and how to structure code so it stays readable and easy to extend.
+
+**Prototype:**
+
+```c
+int ft_printf(const char *format, ...);
+```
+
+The function writes the formatted output to standard output and returns the number of characters printed, like the original `printf()`.
+
+### Supported conversions
+
+| Specifier | Output                                              |
+|-----------|-----------------------------------------------------|
+| `%c`      | A single character                                  |
+| `%s`      | A string                                            |
+| `%p`      | A `void *` pointer in hexadecimal                   |
+| `%d`      | A signed decimal (base 10) number                   |
+| `%i`      | A signed integer in base 10                         |
+| `%u`      | An unsigned decimal (base 10) number                |
+| `%x`      | A number in lowercase hexadecimal (base 16)         |
+| `%X`      | A number in uppercase hexadecimal (base 16)         |
+| `%%`      | A percent sign                                      |
+
+The buffer management of the original `printf()` is intentionally **not** implemented.
 
 ## Instructions
 
 ### Compilation
 
-Clone the repository and build the library with the included `Makefile`:
+The library is compiled with `cc` and the flags `-Wall -Wextra -Werror`.
 
 ```bash
-git clone https://github.com/joao-afonso-dev/Libft.git
-cd Libft
-make
+make        # builds libftprintf.a at the root of the repository
+make clean  # removes object files
+make fclean # removes object files and libftprintf.a
+make re     # fclean + all
 ```
 
-### Makefile rules
-
-| Rule | Description |
-|------|-------------|
-| `make` / `make all` | Compiles Parts 1, 2 and 3 and generates `libft.a` |
-| `make clean` | Removes all object (`.o`) files |
-| `make fclean` | Removes object files and `libft.a` |
-| `make re` | Rebuilds the library from scratch |
+The library is created with the `ar` command.
 
 ### Usage
 
-Include the header and link against the archive:
+Include the header and link against the library:
 
 ```c
-#include "libft.h"
+#include "ft_printf.h"
 
 int main(void)
 {
-    ft_putendl_fd("Hello, 42!", 1);
-    return (0);
+	int	len;
+
+	len = ft_printf("Hello %s! %d + %d = %i\n", "world", 1, 2, 3);
+	ft_printf("Printed %d characters\n", len);
+	ft_printf("hex: %x / %X, ptr: %p, unsigned: %u, 100%%\n", 255, 255, &len, 42u);
+	return (0);
 }
 ```
 
 ```bash
-cc -Wall -Wextra -Werror main.c -L. -lft -o app
+cc -Wall -Wextra -Werror main.c -L. -lftprintf -o test
+./test
 ```
 
-## Library description
+### Testing
 
-### Part 1: Libc functions
+Compare the output and the return value of `ft_printf()` with the original `printf()` on the same inputs, including edge cases such as `NULL` strings, `INT_MIN`, `UINT_MAX`, `0`, and `NULL` pointers.
 
-Re-implementations of standard functions, with the same prototypes and behavior as the originals (prefixed with `ft_`).
 
-| Category | Function | Description |
-|----------|----------|-------------|
-| Character checks | `ft_isalpha`, `ft_isdigit`, `ft_isalnum`, `ft_isascii`, `ft_isprint` | Test whether a character belongs to a given class |
-| Character conversion | `ft_toupper`, `ft_tolower` | Convert a letter to upper or lower case |
-| Strings | `ft_strlen` | Length of a string |
-| | `ft_strchr`, `ft_strrchr` | Find the first / last occurrence of a character |
-| | `ft_strncmp` | Compare up to `n` characters of two strings |
-| | `ft_strnstr` | Locate a substring within the first `n` characters |
-| | `ft_strlcpy`, `ft_strlcat` | Size-bounded copy / concatenation |
-| | `ft_strdup` | Duplicate a string using `malloc` |
-| Memory | `ft_memset`, `ft_bzero` | Fill memory with a byte / with zeros |
-| | `ft_memcpy`, `ft_memmove` | Copy memory (`memmove` handles overlapping areas) |
-| | `ft_memchr`, `ft_memcmp` | Search / compare memory areas |
-| | `ft_calloc` | Allocate zero-initialized memory |
-| Conversion | `ft_atoi` | Convert a string to an integer |
 
-### Part 2: Additional functions
+### Number printing: recursion, no buffer
 
-Functions that are not in libc, or that are part of it in a different form.
+Numbers are printed with a recursive approach: divide by the base, print the higher digits first, then print the current digit. The same logic is reused for decimal (base 10) and hexadecimal (base 16, using `"0123456789abcdef"` or `"0123456789ABCDEF"`).
 
-| Function | Description |
-|----------|-------------|
-| `ft_substr` | Returns a substring from a string |
-| `ft_strjoin` | Concatenates two strings into a new one |
-| `ft_strtrim` | Trims a set of characters from both ends of a string |
-| `ft_split` | Splits a string into a NULL-terminated array using a delimiter |
-| `ft_itoa` | Converts an integer to a string |
-| `ft_strmapi` | Applies a function to each character, returning a new string |
-| `ft_striteri` | Applies a function to each character of a string in place |
-| `ft_putchar_fd`, `ft_putstr_fd`, `ft_putendl_fd`, `ft_putnbr_fd` | Write a char / string / string + newline / number to a file descriptor |
+**Why:** no `malloc` is required, so there are no leaks to manage, and no buffer is needed, as the subject asks.
 
-### Part 3: Linked list functions
+### Return value
 
-Functions for manipulating singly linked lists built on the `t_list` struct.
+Every helper returns the number of bytes it wrote, and `ft_printf` accumulates them into the final return value. Special cases handled: `NULL` string (`(null)`), `NULL` pointer, `INT_MIN`, and `0`.
 
-| Function | Description |
-|----------|-------------|
-| `ft_lstnew` | Creates a new node |
-| `ft_lstadd_front`, `ft_lstadd_back` | Adds a node at the beginning / end of the list |
-| `ft_lstsize` | Counts the nodes in the list |
-| `ft_lstlast` | Returns the last node |
-| `ft_lstdelone` | Frees one node's content and the node itself |
-| `ft_lstclear` | Deletes and frees a node and all its successors |
-| `ft_lstiter` | Applies a function to the content of every node |
-| `ft_lstmap` | Creates a new list by applying a function to each node's content |
+### Data structures
+
+No complex data structure is needed: only the `va_list`, a running character counter, and the digit-set strings used for hexadecimal conversion.
 
 ## Resources
 
 ### References
 
-- Linux manual pages (`man 3 <function>`) for the behavior of each libc function
-- [cppreference – C standard library](https://en.cppreference.com/w/c)
-- [GNU C Library manual](https://www.gnu.org/software/libc/manual/)
-- [GNU Make manual](https://www.gnu.org/software/make/manual/)
-- Kernighan & Ritchie, *The C Programming Language*
-- [42 Norm](https://github.com/42School/norminette) (Norminette)
-- [Valgrind documentation](https://valgrind.org/docs/manual/) for leak checking
-
-### Use of AI
-
-AI (Gemini) was used only to help format and polish this README. No AI-generated code was used in the library itself; the functions were written by me, with help from fellow 42 students on specific problems (notably `ft_split`).
+- `man 3 printf`: behaviour of the original function
+- `man 3 stdarg`: `va_start`, `va_arg`, `va_copy`, `va_end`
+- `man 2 write`
+- 42 subject: *ft_printf* (version 12.1)

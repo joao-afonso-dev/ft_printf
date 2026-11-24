@@ -6,26 +6,46 @@
 /*   By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:54:43 by joaooli2          #+#    #+#             */
-/*   Updated: 2026/11/19 17:10:32 by joaooli2         ###   ########.fr       */
+/*   Updated: 2026/11/24 21:32:55 by joaooli2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
+#include "ft_printf.h"
 
-int	printf(const char *format, ...)
+int	ft_printf(const char *format, ...)
 {
+	va_list args;
 	int i;
-	char *str;
+	int count;
 
+	va_start (args, format);
 	i = 0;
-	if (format[i])
-		str[i] = write(1, '%c', 1);
+	count = 0;
+	while (format[i])
+	{
+		if (ft_isprint(format[i]) && format[i] != '%')
+		{
+			write(1, &format[i], 1);
+			count++;
+		}
+		if (format[i] == '%')
+		{
+			write(1, &format[i], 1);
+			count++;
+		}
 		i++;
-	return(str);
+	}
+	va_end(args);
+	return (count);
 }
 
 int main()
 {
-	printf("hello my name is Laura and i'm 23 years old\n");
-	printf("hello my name is %s and i'm %d years old\n", "Laura", 22);
+	int nreal = printf("hello my name is Laura and i'm 23 years old\n");
+	printf("returned: %d\n", nreal);
+	
+	int n = ft_printf("hello my name is Laura and i'm 23 years old\n");
+	printf("returned: %d\n", n);
+	
+	/* ft_printf("hello my name is %s and i'm %d years old\n", "Laura", 22); */
 }
