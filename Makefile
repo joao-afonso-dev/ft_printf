@@ -6,14 +6,19 @@
 #    By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/03 15:51:45 by joaooli2          #+#    #+#              #
-#    Updated: 2026/11/23 17:14:44 by joaooli2         ###   ########.fr        #
+#    Updated: 2026/11/27 19:09:43 by joaooli2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = ft_printf.a
+NAME = libftprintf.a
 
-SCRS = 
-		
+SCRS = libftprintf.c \
+		ft_putchar.c \
+		ft_puthex.c \
+		ft_putnbr.c \
+		ft_putptr.c \
+		ft_putstr.c \
+				
 OBJS = $(SCRS:.c=.o)
 
 .c.o:
