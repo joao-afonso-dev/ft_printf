@@ -6,13 +6,13 @@
 #    By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/03 15:51:45 by joaooli2          #+#    #+#              #
-#    Updated: 2026/11/27 19:09:43 by joaooli2         ###   ########.fr        #
+#    Updated: 2026/12/01 16:39:44 by joaooli2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libftprintf.a
 
-SCRS = libftprintf.c \
+SCRS = ft_printf.c \
 		ft_putchar.c \
 		ft_puthex.c \
 		ft_putnbr.c \
@@ -39,7 +39,7 @@ clean:
 fclean: clean
 	$(RM) $(NAME)
 
-bonus: all
+# bonus: all
 
 re: fclean all
 

@@ -6,7 +6,7 @@
 /*   By: joaooli2 <joaooli2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:30:38 by joaooli2          #+#    #+#             */
-/*   Updated: 2026/11/27 18:34:24 by joaooli2         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:56:56 by joaooli2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@ int	ft_putstr(char *str)
 	int	i;
 
 	i = 0;
+	if (!str)
+	{
+		ft_putstr("(null)");
+		return (6);
+	}
 	while (str[i] != '\0')
 	{
 		write(1, &str[i], 1);
